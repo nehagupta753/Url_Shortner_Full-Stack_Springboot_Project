@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrimLink | Premium URL Shortener & Analytics</title>
+    <meta name="description" content="TrimLink is a state-of-the-art URL shortener with real-time click tracking, custom aliases, QR codes, and beautiful glassmorphic analytics.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <!-- Background Glows -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i data-lucide="scissors"></i>
+                </div>
+                <h1>Trim<span>Link</span></h1>
+            </div>
+            <p class="subtitle">Premium URL Shortener & Real-Time Analytics</p>
+        </header>
+
+        <!-- Main Form Card -->
+        <main class="main-content">
+            <section class="shorten-section glass-card">
+                <form id="shortenForm" class="shorten-form">
+                    <div class="form-group url-group">
+                        <label for="longUrl"><i data-lucide="link-2"></i> Destination URL</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="longUrl" placeholder="https://example.com/very/long/path/to/page" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group alias-group">
+                            <label for="customCode"><i data-lucide="sparkles"></i> Custom Alias (Optional)</label>
+                            <div class="input-wrapper prefix-wrapper">
+                                <span class="url-prefix" id="domainPrefix">trim.lk/</span>
+                                <input type="text" id="customCode" placeholder="my-alias" maxlength="50" pattern="^[a-zA-Z0-9-_]+$">
+                            </div>
+                            <span class="field-hint">Alphanumeric, hyphens, and underscores allowed</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span>Shorten Link</span>
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- Error Message Banner -->
+                <div id="errorBanner" class="error-banner hidden">
+                    <i data-lucide="alert-circle"></i>
+                    <span id="errorMessage">An error occurred.</span>
+                </div>
+            </section>
+
+            <!-- Success & QR Section (Appears after shortening) -->
+            <section id="successSection" class="success-section glass-card hidden">
+                <div class="success-header">
+                    <div class="success-badge">
+                        <i data-lucide="check-circle-2"></i>
+                        <span>Successfully Shortened!</span>
+                    </div>
+                </div>
+
+                <div class="success-body">
+                    <div class="result-box">
+                        <div class="result-url" id="shortenedUrlText">http://localhost:8080/xyz</div>
+                        <div class="result-actions">
+                            <button class="btn-action" id="copyBtn" title="Copy to clipboard">
+                                <i data-lucide="copy" id="copyIcon"></i>
+                                <span id="copyBtnText">Copy</span>
+                            </button>
+                            <button class="btn-action" id="visitBtn" title="Open Link">
+                                <i data-lucide="external-link"></i>
+                                <span>Open</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="qr-container">
+                        <div class="qr-code-box">
+                            <img id="qrCodeImg" src="" alt="QR Code" class="hidden">
+                            <div id="qrPlaceholder" class="qr-placeholder">
+                                <i data-lucide="qr-code"></i>
+                            </div>
+                        </div>
+                        <div class="qr-details">
+                            <h3>Instant QR Code</h3>
+                            <p>Download or scan this code to share your shortened link instantly on mobile devices.</p>
+                            <a id="qrDownloadBtn" href="#" download="qr-code.png" class="btn btn-secondary hidden">
+                                <i data-lucide="download"></i> Download QR
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Dashboard -->
+            <section class="dashboard-section glass-card">
+                <div class="dashboard-header">
+                    <div class="dashboard-title">
+                        <i data-lucide="bar-chart-3"></i>
+                        <h2>URL Management & Analytics</h2>
+                    </div>
+                    <div class="dashboard-search">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="searchBar" placeholder="Search links...">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="url-table">
+                        <thead>
+                            <tr>
+                                <th>Page Details</th>
+                                <th>Short Link</th>
+                                <th>Created</th>
+                                <th>Clicks</th>
+                                <th class="text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="urlList">
+                            <!-- Injected dynamically -->
+                            <tr id="emptyRow">
+                                <td colspan="5" class="empty-state">
+                                    <i data-lucide="link-3"></i>
+                                    <p>No shortened links found. Create your first one above!</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 TrimLink. Built with Spring Boot & MySQL. Premium Edition.</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
