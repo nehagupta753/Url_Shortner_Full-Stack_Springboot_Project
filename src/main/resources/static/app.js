@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Local state
     let allLinks = [];
-    const API_BASE = '/api';
+    const API_BASE = 'https://url-shortner-full-stack-springboot-4ii3.onrender.com/api';
 
     // 1. Initialize host domain prefix dynamically
     const hostUrl = window.location.origin + '/';
